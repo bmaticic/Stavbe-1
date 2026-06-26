@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
 import { EChartsCoreOption } from 'echarts/core';
 import type { EChartsOption, SeriesOption } from 'echarts/types/dist/shared';
@@ -14,9 +14,6 @@ import { IEchartData } from '../../_models/echart-data';
 import { Egraf } from '../../_models/egraf';
 echarts.use([BarChart, LineChart, GridComponent, TitleComponent, ToolboxComponent, TooltipComponent, LegendComponent, CanvasRenderer]);
 
-const seriesListEnergijaAPlus: SeriesOption[] = [];
-
-
 @Component({
   selector: 'app-moj-elektro-graf',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,10 +25,14 @@ const seriesListEnergijaAPlus: SeriesOption[] = [];
   ]
 
 })
-export class MojElektroGrafComponent {
+export class MojElektroGrafComponent implements OnChanges {
   // Input to receive selected merilno mesto data prirejeno za Echarts
   @Input() eChartsEnergijaAPlus: IEchartData | null = null;
   @Input() trimMode: 'none' | 'first4' | 'last2' = 'none';
+  @Input() chartType: 'line' | 'bar' = 'line';
+  @Input() stack = false;
+  @Input() showToolbox = true;
+  @Input() showTitle = true;
   @Input() lineStyle: any = {
     width: 0.4,
     opacity: 0.7
@@ -42,15 +43,15 @@ export class MojElektroGrafComponent {
     selectedMode: true
   };
   chartOptions!: EChartsOption;
+  private seriesListEnergijaAPlus: SeriesOption[] = [];
 
 
 
   ngOnChanges(changes: SimpleChanges) {
-    const change = changes['eChartsEnergijaAPlus'];
     const labela = 'vse'; // hardcoded for now, later from input
-    if (!change.isFirstChange() && this.eChartsEnergijaAPlus != null) {
+    if (this.eChartsEnergijaAPlus != null) {
 
-      while (seriesListEnergijaAPlus.length) { seriesListEnergijaAPlus.pop(); }
+      while (this.seriesListEnergijaAPlus.length) { this.seriesListEnergijaAPlus.pop(); }
       let index = 0;
       this.eChartsEnergijaAPlus.linesData.forEach(element => {
 
@@ -58,9 +59,10 @@ export class MojElektroGrafComponent {
           const legendName = this.eChartsEnergijaAPlus?.legend[index];
           const trimmedName = this.getTrimmedName(legendName);
           const seriesConfig: any = {
-            type: 'line',
+            type: this.chartType === 'bar' ? 'bar' : 'line',
             lineStyle: this.lineStyle,
-            smooth: true,
+            smooth: this.chartType === 'line',
+            stack: this.stack ? 'stacked' : undefined,
             data: element,
             name: trimmedName,
             //    animationDelay: (idx: number) => idx * 100,
@@ -73,32 +75,35 @@ export class MojElektroGrafComponent {
               }
             },
           };
-          seriesListEnergijaAPlus.push(seriesConfig);
+          this.seriesListEnergijaAPlus.push(seriesConfig);
         }
         index++;
       });
 
       this.chartOptions = {
-        title: {
-          text: this.eChartsEnergijaAPlus.chartLabel,
-          left: 'center'
-        },
+        ...(this.showTitle && {
+          title: {
+            text: this.eChartsEnergijaAPlus.chartLabel,
+            left: 'center'
+          }
+        }),
         legend: {
           ...this.legendConfig,
           data: this.eChartsEnergijaAPlus?.legend.map(item => this.getTrimmedName(item))
         },
-
-        toolbox: {
-          show: true,
-          feature: {
-            magicType: {
-              type: ['bar', 'line', 'stack']
-            },
-            dataZoom: {
-              yAxisIndex: 'none',
+        ...(this.showToolbox && {
+          toolbox: {
+            show: true,
+            feature: {
+              magicType: {
+                type: ['bar', 'line', 'stack']
+              },
+              dataZoom: {
+                yAxisIndex: 'none',
+              },
             },
           },
-        },
+        }),
         tooltip: {
           valueFormatter: function (value: any) {
             return value.toLocaleString('sl-SI') + ' kWh';
@@ -120,7 +125,7 @@ export class MojElektroGrafComponent {
             },
           },
         },
-        series: seriesListEnergijaAPlus,
+        series: this.seriesListEnergijaAPlus,
 
 
         animationEasing: 'elasticOut',

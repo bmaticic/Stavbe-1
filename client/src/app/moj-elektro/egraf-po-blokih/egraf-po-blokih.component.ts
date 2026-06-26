@@ -19,6 +19,9 @@ import { fetchEchartData } from '../../_utils/fetch-data-util';
 })
 export class EgrafPoBlokihComponent implements OnInit, OnChanges {
   @Input() merilnoMesto?: any;
+  @Input() chartType: 'line' | 'bar' = 'line';
+  @Input() stack = false;
+  @Input() showToolbox = true;
   mojElektroService = inject(MojElektroService);
   fetchDataService = inject(FetchDataService);
   ranges: IRange[] = new RangePreDefinirani().getRanges();

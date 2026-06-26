@@ -22,6 +22,17 @@ export class MojElektroPrimerjaveDetailComponent implements OnChanges {
   selectedDetails: MojElektroMerilnoMesto[] = [];
   activeMesto?: MojElektroMerilnoMesto;
 
+  chartType: 'line' | 'bar' = 'line';
+  stack = false;
+
+  setChartType(type: 'line' | 'bar'): void {
+    this.chartType = type;
+  }
+
+  toggleStack(): void {
+    this.stack = !this.stack;
+  }
+
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['selectedMesta']) {
       this.loadSelectedMesta();

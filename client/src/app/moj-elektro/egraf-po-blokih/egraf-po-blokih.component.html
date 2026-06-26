@@ -9,7 +9,8 @@
         [bsConfig]="{ ranges: ranges, dateInputFormat: 'dd-MM-yyyy' }" [(ngModel)]="selectedRange"
         style="width: 300px;">
 </h4> -->
-<app-moj-elektro-graf [eChartsEnergijaAPlus]="chartData" [trimMode]="'last2'" [lineStyle]="lineStyle" [legendConfig]="legendConfig"></app-moj-elektro-graf>
+<h5 *ngIf="chartData?.chartLabel && !showToolbox" class="chart-title">{{ chartData.chartLabel }}</h5>
+<app-moj-elektro-graf [eChartsEnergijaAPlus]="chartData" [trimMode]="'last2'" [chartType]="chartType" [stack]="stack" [showToolbox]="showToolbox" [showTitle]="showToolbox" [lineStyle]="lineStyle" [legendConfig]="legendConfig"></app-moj-elektro-graf>
 <div style="height: 2px; background-color: #aca3a3; margin-bottom: 55px;"></div>
 <div *ngIf="error" class="alert alert-danger" role="alert">
     {{error}}

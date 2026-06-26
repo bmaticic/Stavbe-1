@@ -9,7 +9,7 @@
 
 ## Architecture
 
-- Three main business domains: Stavbe (Buildings), Members, Moj-Elektro (Electricity)
+- Four main business domains: Stavbe (Buildings), Members, Moj-Elektro (Electricity), Primerjave (Comparisons)
 - Services manage state with Angular signals, no centralized store
 - Functional guards and interceptors for auth, error handling, and loading
 - Component boundaries follow feature folders under src/app/
