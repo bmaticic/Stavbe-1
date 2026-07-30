@@ -23,7 +23,7 @@ export class EgrafDnevniComponent implements OnInit, OnChanges {
   @Input() merilnoMesto?: any;
   @Input() chartType: 'line' | 'bar' = 'line';
   @Input() stack = false;
-  @Input() showToolbox = true;
+  @Input() showToolbox = false;
   mojElektroService = inject(MojElektroService);
   fetchDataService = inject(FetchDataService);
   ranges: IRange[] = new RangePreDefinirani().getRanges();
@@ -56,7 +56,7 @@ export class EgrafDnevniComponent implements OnInit, OnChanges {
 
 
   public letoOD: number = 2022;          // --- hard coded datumOD   datumDO
-  public letoDO: number = 2026;
+  public letoDO: number = 2027;
   public mesecOD: number = 1;
   public mesecDO: number = 1;
 

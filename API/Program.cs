@@ -50,7 +50,6 @@ try
     // await SeedMojElektroMMesta.ImportMM(context);
 
     // await SeedGeoTocke.ImportGeo(context);
-    // await SeedMojElektro15minMeritve.Import15minMeritve(context);
     // await SeedOdcitki.ImportElektro(context);
     // await SeedOdcitki.ImportSmeti(context);
     // await SeedOdcitki.ImportKpk(context);
@@ -58,6 +57,9 @@ try
     // await SeedToplota.ImportZemPlin(context);
     // await SeedToplota.ImportPogodbenaToplotaPetrol(context);
     // await SeedToplota.ImportDrugiEnergenti(context);
+
+    // await SeedMojElektro15minMeritve.Import15minMeritve(context);
+
 
 }
 catch (Exception ex)

@@ -29,10 +29,15 @@
       </tbody>
     </table>
   </div>
-    <div class="mb-3 d-flex gap-2 flex-wrap">
-    <button type="button" class="btn" [ngClass]="{'btn-primary': chartType === 'line', 'btn-outline-primary': chartType !== 'line'}" (click)="setChartType('line')">Line chart</button>
-    <button type="button" class="btn" [ngClass]="{'btn-primary': chartType === 'bar', 'btn-outline-primary': chartType !== 'bar'}" (click)="setChartType('bar')">Bar chart</button>
-    <button type="button" class="btn" [ngClass]="{'btn-primary': stack, 'btn-outline-primary': !stack}" (click)="toggleStack()">Stack</button>
+  <div class="mb-3 d-flex gap-2 flex-wrap">
+    <button type="button" class="btn"
+      [ngClass]="{'btn-primary': chartType === 'line', 'btn-outline-primary': chartType !== 'line'}"
+      (click)="setChartType('line')">Line chart</button>
+    <button type="button" class="btn"
+      [ngClass]="{'btn-primary': chartType === 'bar', 'btn-outline-primary': chartType !== 'bar'}"
+      (click)="setChartType('bar')">Bar chart</button>
+    <button type="button" class="btn" [ngClass]="{'btn-primary': stack, 'btn-outline-primary': !stack}"
+      (click)="toggleStack()">Stack</button>
   </div>
 
 
@@ -43,7 +48,8 @@
       @for (merMesto of selectedDetails; track $index) {
       <div class="comparison-chart-card mb-4">
         <h5>{{merMesto.enotniIdentifikator}} - {{merMesto.naziv}}</h5>
-        <app-egraf-dnevni [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack" [showToolbox]="false"></app-egraf-dnevni>
+        <app-egraf-dnevni [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack"
+          [showToolbox]="false"></app-egraf-dnevni>
       </div>
       }
       }
@@ -54,7 +60,8 @@
       @for (merMesto of selectedDetails; track $index) {
       <div class="comparison-chart-card mb-4">
         <h5>{{merMesto.enotniIdentifikator}} - {{merMesto.naziv}}</h5>
-        <app-egraf-po-tednih [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack" [showToolbox]="false"></app-egraf-po-tednih>
+        <app-egraf-po-tednih [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack"
+          [showToolbox]="false"></app-egraf-po-tednih>
       </div>
       }
       }
@@ -65,7 +72,8 @@
       @for (merMesto of selectedDetails; track $index) {
       <div class="comparison-chart-card mb-4">
         <h5>{{merMesto.enotniIdentifikator}} - {{merMesto.naziv}}</h5>
-        <app-egraf-po-urah [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack" [showToolbox]="false"></app-egraf-po-urah>
+        <app-egraf-po-urah [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack"
+          [showToolbox]="false"></app-egraf-po-urah>
       </div>
       }
       }
@@ -76,7 +84,8 @@
       @for (merMesto of selectedDetails; track $index) {
       <div class="comparison-chart-card mb-4">
         <h5>{{merMesto.enotniIdentifikator}} - {{merMesto.naziv}}</h5>
-        <app-egraf-po-blokih [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack" [showToolbox]="false"></app-egraf-po-blokih>
+        <app-egraf-po-blokih [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack"
+          [showToolbox]="false"></app-egraf-po-blokih>
       </div>
       }
       }
