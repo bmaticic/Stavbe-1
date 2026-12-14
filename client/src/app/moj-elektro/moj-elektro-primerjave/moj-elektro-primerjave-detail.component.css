@@ -7,3 +7,28 @@
 .table-active {
   background-color: #e9ecef;
 }
+
+.comparison-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.comparison-chart-card {
+  width: 100%;
+  max-width: none;
+}
+
+.comparison-chart-card app-egraf-dnevni,
+.comparison-chart-card app-egraf-po-tednih,
+.comparison-chart-card app-egraf-po-urah,
+.comparison-chart-card app-egraf-po-blokih {
+  display: block;
+  width: 100%;
+}
+
+@media (max-width: 767.98px) {
+  .comparison-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,25 @@
+flowchart TD
+    A([Začetek]) --> B[Pridobi vsa merilna mesta<br/>MojElektroService]
+    B --> C{Seznam naložen?}
+    C -- Ne --> D[Zabeleži napako]
+    C -- Da --> E[Prikaži seznam merilnih mest]
+    E --> F[Uporabnik izbere merilna mesta]
+    F --> G{Izbrano vsaj eno mesto?}
+    G -- Ne --> F
+    G -- Da --> H[Start: shrani izbrane identifikatorje]
+    H --> I[Prikaži komponento primerjave]
+    I --> J[Za vsako mesto sočasno pridobi podrobnosti]
+    J --> K{Zahteva uspešna?}
+    K -- Da --> L[Dodaj podrobnosti mesta]
+    K -- Ne --> M[Izpusti mesto iz primerjave]
+    L --> N{Vsi odgovori prejeti?}
+    M --> N
+    N -- Ne --> J
+    N -- Da --> O[Prikaži uspešno naložena mesta]
+    O --> P[Izberi aktivno mesto in zavihek]
+    P --> Q[Uporabnik izbere vrsto grafa<br/>črtni ali stolpčni; skladanje]
+    Q --> R{Izbran časovni prikaz}
+    R -- Meseci --> S[EgrafDnevni]
+    R -- Tedni --> T[EgrafPoTednih]
+    R -- Ure --> U[EgrafPoUrah]
+    R -- Bloki --> V[EgrafPoBlokih]

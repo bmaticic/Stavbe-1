@@ -45,49 +45,57 @@
     <tab heading="Primerjalno po mesecih" [active]="true" (selectTab)="onTabSelect(0)">
       @if(mojElektroService.activeTabSignal().valueOf() === 0)
       {
-      @for (merMesto of selectedDetails; track $index) {
-      <div class="comparison-chart-card mb-4">
-        <h5>{{merMesto.enotniIdentifikator}} - {{merMesto.naziv}}</h5>
-        <app-egraf-dnevni [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack"
-          [showToolbox]="false"></app-egraf-dnevni>
+      <div class="comparison-chart-grid">
+        @for (merMesto of selectedDetails; track $index) {
+        <div class="comparison-chart-card mb-4">
+          <h5>{{merMesto.enotniIdentifikator}} - {{merMesto.naziv}}</h5>
+          <app-egraf-dnevni [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack"
+            [showToolbox]="false"></app-egraf-dnevni>
+        </div>
+        }
       </div>
-      }
       }
     </tab>
     <tab heading="Primerjalno po tednih" (selectTab)="onTabSelect(1)">
       @if(mojElektroService.activeTabSignal().valueOf() === 1)
       {
-      @for (merMesto of selectedDetails; track $index) {
-      <div class="comparison-chart-card mb-4">
-        <h5>{{merMesto.enotniIdentifikator}} - {{merMesto.naziv}}</h5>
-        <app-egraf-po-tednih [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack"
-          [showToolbox]="false"></app-egraf-po-tednih>
+      <div class="comparison-chart-grid">
+        @for (merMesto of selectedDetails; track $index) {
+        <div class="comparison-chart-card mb-4">
+          <h5>{{merMesto.enotniIdentifikator}} - {{merMesto.naziv}}</h5>
+          <app-egraf-po-tednih [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack"
+            [showToolbox]="false"></app-egraf-po-tednih>
+        </div>
+        }
       </div>
-      }
       }
     </tab>
     <tab heading="Primerjalno po urah" (selectTab)="onTabSelect(2)">
       @if(mojElektroService.activeTabSignal().valueOf() === 2)
       {
-      @for (merMesto of selectedDetails; track $index) {
-      <div class="comparison-chart-card mb-4">
-        <h5>{{merMesto.enotniIdentifikator}} - {{merMesto.naziv}}</h5>
-        <app-egraf-po-urah [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack"
-          [showToolbox]="false"></app-egraf-po-urah>
+      <div class="comparison-chart-grid">
+        @for (merMesto of selectedDetails; track $index) {
+        <div class="comparison-chart-card mb-4">
+          <h5>{{merMesto.enotniIdentifikator}} - {{merMesto.naziv}}</h5>
+          <app-egraf-po-urah [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack"
+            [showToolbox]="false"></app-egraf-po-urah>
+        </div>
+        }
       </div>
-      }
       }
     </tab>
     <tab heading="Po blokih" (selectTab)="onTabSelect(3)">
       @if(mojElektroService.activeTabSignal().valueOf() === 3)
       {
-      @for (merMesto of selectedDetails; track $index) {
-      <div class="comparison-chart-card mb-4">
-        <h5>{{merMesto.enotniIdentifikator}} - {{merMesto.naziv}}</h5>
-        <app-egraf-po-blokih [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack"
-          [showToolbox]="false"></app-egraf-po-blokih>
+      <div class="comparison-chart-grid">
+        @for (merMesto of selectedDetails; track $index) {
+        <div class="comparison-chart-card mb-4">
+          <h5>{{merMesto.enotniIdentifikator}} - {{merMesto.naziv}}</h5>
+          <app-egraf-po-blokih [merilnoMesto]="merMesto" [chartType]="chartType" [stack]="stack"
+            [showToolbox]="false"></app-egraf-po-blokih>
+        </div>
+        }
       </div>
-      }
       }
     </tab>
   </tabset>
